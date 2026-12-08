@@ -1,0 +1,172 @@
+:root {
+  --bg0: #0c1210;
+  --bg1: #14201a;
+  --ink: #e8f0ea;
+  --muted: #8aa092;
+  --accent: #3dba7a;
+  --warn: #d4a017;
+  --fail: #c45c5c;
+  --pass: #3dba7a;
+  --line: #24332b;
+  --replay: #5b8def;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #1a3a2c 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #1a2a40 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  padding: 0.2rem 0.45rem;
+  margin-right: 0.4rem;
+}
+
+.badge.replay {
+  border-color: var(--replay);
+  color: var(--replay);
+}
+
+.badge.escrow {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.badge.data {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 800px) {
+  .grid.scouts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.meter {
+  height: 6px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+.cell {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+}
+
+.cell.ok {
+  color: var(--pass);
+}
+
+.cell.fail {
+  color: var(--fail);
+}
+
+.cell.unk {
+  color: var(--muted);
+}
+
+table.theater {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.theater th,
+table.theater td {
+  border: 1px solid var(--line);
+  padding: 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.nav {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  margin-bottom: 1.5rem;
+}
+
+.nav .brand {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+button,
+.btn {
+  font-family: var(--font-body);
+  background: var(--accent);
+  color: #04140c;
+  border: none;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+}
+
+button:hover,
+.btn:hover {
+  filter: brightness(1.08);
+}

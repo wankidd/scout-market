@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { ATTRIBUTION_COPY, FOOTER_COPY } from "@scout/shared";
+
+export const metadata: Metadata = {
+  title: "Scout Market",
+  description:
+    "A bounty board where Solana agents pay for their own CoinGecko data over x402.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>
+        <main>
+          <nav className="nav">
+            <a className="brand" href="/">
+              Scout Market
+            </a>
+            <a href="/post">Post</a>
+            <a href="/scouts">Scouts</a>
+            <a href="/docs">Docs</a>
+          </nav>
+          <div style={{ marginBottom: "1rem" }}>
+            <span className="badge replay">REPLAY</span>
+            <span className="badge escrow">ESCROW: DEVNET TEST USDC</span>
+            <span className="badge data">DATA: x402 MAINNET USDC 0.005/call</span>
+          </div>
+          {children}
+          <footer className="footer">
+            <p>{FOOTER_COPY}</p>
+            <p>
+              {ATTRIBUTION_COPY}{" "}
+              <a href="https://www.coingecko.com/en/api" rel="noreferrer" target="_blank">
+                CoinGecko API
+              </a>
+            </p>
+          </footer>
+        </main>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@scout/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@scout/shared": "workspace:*",
+    "@scout/data": "workspace:*",
+    "@scout/agents": "workspace:*",
+    "@scout/chain": "workspace:*",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

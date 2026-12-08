@@ -1,0 +1,16 @@
+node_modules/
+.pnpm-store/
+dist/
+.next/
+.turbo/
+/data/
+/keys/
+.env
+*.pem
+target/
+test-ledger/
+.anchor/
+**/.DS_Store
+coverage/
+*.log
+apps/web/out/

@@ -1,0 +1,30 @@
+{
+  "name": "scout-market",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Scout Market — bounty board where Solana agents pay for CoinGecko data over x402",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @scout/web --filter @scout/worker dev",
+    "demo": "tsx scripts/demo.ts",
+    "replay": "tsx scripts/replay.ts",
+    "verify": "tsx scripts/verify-cli.ts",
+    "test": "vitest run && node scripts/check-secrets.mjs",
+    "test:watch": "vitest",
+    "build": "pnpm -r build",
+    "check-secrets": "node scripts/check-secrets.mjs",
+    "keygen": "tsx scripts/keygen.ts",
+    "setup-devnet": "tsx scripts/setup-devnet.ts",
+    "fund-check": "tsx scripts/fund-check.ts",
+    "lint:copy": "tsx scripts/lint-copy.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

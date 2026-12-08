@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "title": "Fresh depth pools under 72h with 25k reserve",
+  "network": "solana",
+  "k": 5,
+  "maxFails": 1,
+  "predicates": [
+    { "f": "pool.age_hours", "op": "<=", "v": 72 },
+    { "f": "pool.reserve_usd", "op": ">=", "v": 25000 },
+    { "f": "pool.h24_tx_count", "op": ">=", "v": 300 },
+    { "f": "token.mint_authority", "op": "==", "v": "no" },
+    { "f": "token.freeze_authority", "op": "==", "v": "no" },
+    { "f": "token.top10_pct", "op": "<=", "v": 45 }
+  ],
+  "windowSec": 600,
+  "distinct": "token"
+}
