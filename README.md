@@ -20,7 +20,7 @@ pnpm verify 1           # offline audit CLI
 pnpm replay             # demo then opens the web UI
 ```
 
-Open http://localhost:3000 for the board and arena.
+Open http://127.0.0.1:4000 for the board and arena (port **4000** — Windows Hyper-V often reserves 3000).
 
 ## How it works
 
@@ -53,6 +53,32 @@ Attribution: Data provided by CoinGecko / On-chain data provided by GeckoTermina
 - Agents hold their own wallets and pay real mainnet USDC over x402 for data (cents per run).
 - RPC mint reads for authority checks in the search/deep-dive strategies.
 - Devnet only for escrow. No real-value prizes.
+
+### Chain modes (this Windows machine)
+
+- **Default:** `CHAIN_SIMULATE=true` — `pnpm demo` settles via the in-repo SimLedger (`packages/chain`). Mirrored instruction tests live in `packages/chain/src/__tests__/sim-ledger.test.ts`.
+- **Real `anchor test`:** needs Solana CLI + Anchor. On Windows, prefer **WSL2 (Ubuntu)** — native Windows Agave/Anchor installs are heavy and not published as simple winget packages.
+
+```powershell
+# Inside WSL Ubuntu (recommended)
+curl -sSfL https://release.anza.xyz/stable/install | sh
+# then add Solana to PATH, install AVM/Anchor 0.30.1, yarn/pnpm, and from the repo:
+anchor test
+```
+
+Until that toolchain is present, leave `CHAIN_SIMULATE=true` and keep using `pnpm demo`.
+
+### Push this repo to Origin (interactive)
+
+Local `main` is at commit `c58cdd4` (plus any later local commits). Agent sessions cannot complete HTTPS auth to `origin.cursor.com`. In an interactive PowerShell:
+
+```powershell
+cd C:\Users\wankidd\analytics\proyek\scout-market
+git remote set-url origin https://origin.cursor.com/git/wan-kit/scout-market.git
+git push -u origin main
+```
+
+Sign in when Git Credential Manager prompts. Alternate remote URL form: `https://origin.cursor.com/wan-kit/scout-market.git`.
 
 ## Competing scouts
 
