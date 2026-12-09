@@ -68,18 +68,6 @@ anchor test
 
 Until that toolchain is present, leave `CHAIN_SIMULATE=true` and keep using `pnpm demo`.
 
-### Push this repo to Origin (interactive)
-
-Local `main` is at commit `c58cdd4` (plus any later local commits). Agent sessions cannot complete HTTPS auth to `origin.cursor.com`. In an interactive PowerShell:
-
-```powershell
-cd C:\Users\wankidd\analytics\proyek\scout-market
-git remote set-url origin https://origin.cursor.com/git/wan-kit/scout-market.git
-git push -u origin main
-```
-
-Sign in when Git Credential Manager prompts. Alternate remote URL form: `https://origin.cursor.com/wan-kit/scout-market.git`.
-
 ## Competing scouts
 
 1. **Trending** — wide / cheap trending_pools pages  
