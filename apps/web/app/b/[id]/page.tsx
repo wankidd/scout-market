@@ -20,54 +20,56 @@ export default async function ArenaPage({
   return (
     <div>
       <h1>Arena · bounty #{bundle.program.bountyId}</h1>
-      <p style={{ color: "var(--muted)" }}>{bundle.spec.title}</p>
-      <p>
-        Winner: <code>{bundle.result.winner ?? "none"}</code> · payout{" "}
+      <p className="section-lead">{bundle.spec.title}</p>
+      <p className="meta" style={{ marginBottom: "0.75rem" }}>
+        Winner {bundle.result.winner ? `${bundle.result.winner.slice(0, 18)}…` : "none"} · payout{" "}
         {bundle.result.payoutBps / 100}% · settle{" "}
-        <code>{bundle.program.settleTx?.slice(0, 18) ?? "—"}…</code>
+        {bundle.program.settleTx?.slice(0, 18) ?? "—"}…
       </p>
-      <p>
+      <p className="section-lead">
         Re-check offline: <code>pnpm verify {bundle.program.bountyId}</code>
       </p>
 
       <h2>Scouts</h2>
+      <p className="section-lead">
+        Each scout holds its own wallet story. Spend meters mark replayed data calls (0.005 USDC
+        each when live over x402).
+      </p>
       <div className="grid scouts">
         {bundle.submissions.map((s) => {
           const spend =
             (s.answer.evidence ?? []).filter((e: any) => e.payment).length * 0.005;
           const max = 0.2;
           return (
-            <div key={s.agent} style={{ borderTop: "1px solid var(--line)", paddingTop: "0.75rem" }}>
+            <div key={s.agent} className="scout-panel">
               <strong>{s.answer.strategy}</strong>
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "var(--muted)" }}>
-                {s.agent.slice(0, 12)}…
-              </div>
-              <div style={{ margin: "0.5rem 0" }}>
-                Data spend (REPLAY)
-                <div className="meter">
+              <div className="meta">{s.agent.slice(0, 14)}…</div>
+              <div style={{ margin: "0.65rem 0 0.35rem" }}>
+                <span className="meta">Data spend (REPLAY)</span>
+                <div className="meter" aria-hidden>
                   <span style={{ width: `${Math.min(100, (spend / max) * 100)}%` }} />
                 </div>
-                <small>{spend.toFixed(3)} USDC · {(s.answer.evidence ?? []).length} calls</small>
+                <span className="meta">
+                  {spend.toFixed(3)} USDC · {(s.answer.evidence ?? []).length} calls
+                </span>
               </div>
               <div>Candidates: {s.answer.candidates.length}</div>
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem" }}>
-                hash {s.answerHash.slice(0, 16)}…
-              </div>
+              <div className="meta">hash {s.answerHash.slice(0, 16)}…</div>
             </div>
           );
         })}
       </div>
 
-      <h2 style={{ marginTop: "2rem" }}>Verification theater</h2>
-      <p style={{ color: "var(--muted)" }}>
+      <h2>Verification theater</h2>
+      <p className="section-lead">
         Eligible if passes ≥ k and fails ≤ maxFails. Among eligible: fewer fails, then earlier
-        slot. One shared CoinGecko snapshot for every scout.
+        slot. One shared CoinGecko snapshot for every scout. Verdicts are ours, not CoinGecko&apos;s.
       </p>
 
       {[...byAgent.entries()].map(([agent, verdicts]) => (
-        <div key={agent} style={{ marginBottom: "1.5rem" }}>
-          <h3 style={{ fontFamily: "var(--font-mono)", fontSize: "0.9rem" }}>
-            {agent.slice(0, 16)}…
+        <div key={agent} style={{ marginBottom: "1.75rem" }}>
+          <h3 className="meta" style={{ fontSize: "0.85rem", letterSpacing: 0 }}>
+            {agent.slice(0, 18)}…
           </h3>
           <table className="theater">
             <thead>
@@ -85,9 +87,7 @@ export default async function ArenaPage({
                 <tr key={i}>
                   <td>
                     <code>{v.candidate.token}</code>
-                    <div style={{ color: "var(--muted)", fontSize: "0.75rem" }}>
-                      {v.candidate.note}
-                    </div>
+                    <div className="meta">{v.candidate.note}</div>
                   </td>
                   {v.cells.map((c: any) => (
                     <td

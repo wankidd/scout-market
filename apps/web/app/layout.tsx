@@ -15,13 +15,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap"
           rel="stylesheet"
         />
       </head>
       <body>
-        <main>
-          <nav className="nav">
+        <div className="shell">
+          <nav className="nav" aria-label="Primary">
             <a className="brand" href="/">
               Scout Market
             </a>
@@ -29,12 +29,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a href="/scouts">Scouts</a>
             <a href="/docs">Docs</a>
           </nav>
-          <div style={{ marginBottom: "1rem" }}>
+          <div className="money-strip" aria-label="Money domains">
             <span className="badge replay">REPLAY</span>
-            <span className="badge escrow">ESCROW: DEVNET TEST USDC</span>
-            <span className="badge data">DATA: x402 MAINNET USDC 0.005/call</span>
+            <span className="badge escrow">ESCROW · DEVNET TEST USDC</span>
+            <span className="badge data">DATA · x402 MAINNET 0.005/CALL</span>
           </div>
-          {children}
+          <div className="shell-main">{children}</div>
           <footer className="footer">
             <p>{FOOTER_COPY}</p>
             <p>
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </a>
             </p>
           </footer>
-        </main>
+        </div>
       </body>
     </html>
   );

@@ -5,16 +5,17 @@ export default function ScoutsPage() {
   const rows =
     bundle?.result.perSubmission.map((p: any) => ({
       ...p,
-      precision:
-        p.passes + p.fails === 0 ? 0 : p.passes / (p.passes + p.fails),
+      precision: p.passes + p.fails === 0 ? 0 : p.passes / (p.passes + p.fails),
     })) ?? [];
 
   return (
     <div>
       <h1>Scouts</h1>
-      <p style={{ color: "var(--muted)" }}>Stats are ours, not CoinGecko&apos;s.</p>
+      <p className="section-lead">Stats are ours, not CoinGecko&apos;s.</p>
       {rows.length === 0 ? (
-        <p>Run pnpm demo to populate leaderboard data from a settled bounty.</p>
+        <p className="empty">
+          Run <code>pnpm demo</code> to populate leaderboard data from a settled bounty.
+        </p>
       ) : (
         <table className="theater">
           <thead>
