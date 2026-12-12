@@ -19,21 +19,21 @@ export default async function ArenaPage({
 
   return (
     <div>
-      <h1>Arena · bounty #{bundle.program.bountyId}</h1>
+      <h1>Arena #{bundle.program.bountyId}</h1>
       <p className="section-lead">{bundle.spec.title}</p>
-      <p className="meta" style={{ marginBottom: "0.75rem" }}>
+      <p className="meta" style={{ marginBottom: "0.85rem" }}>
         Winner {bundle.result.winner ? `${bundle.result.winner.slice(0, 18)}…` : "none"} · payout{" "}
         {bundle.result.payoutBps / 100}% · settle{" "}
         {bundle.program.settleTx?.slice(0, 18) ?? "—"}…
       </p>
       <p className="section-lead">
-        Re-check offline: <code>pnpm verify {bundle.program.bountyId}</code>
+        Re-check: <code>pnpm verify {bundle.program.bountyId}</code>
       </p>
 
       <h2>Scouts</h2>
       <p className="section-lead">
-        Each scout holds its own wallet story. Spend meters mark replayed data calls (0.005 USDC
-        each when live over x402).
+        Billing for each strategy. Spend meters mark replayed data calls (0.005 USDC live over
+        x402).
       </p>
       <div className="grid scouts">
         {bundle.submissions.map((s) => {
@@ -44,7 +44,7 @@ export default async function ArenaPage({
             <div key={s.agent} className="scout-panel">
               <strong>{s.answer.strategy}</strong>
               <div className="meta">{s.agent.slice(0, 14)}…</div>
-              <div style={{ margin: "0.65rem 0 0.35rem" }}>
+              <div style={{ margin: "0.55rem 0 0.25rem" }}>
                 <span className="meta">Data spend (REPLAY)</span>
                 <div className="meter" aria-hidden>
                   <span style={{ width: `${Math.min(100, (spend / max) * 100)}%` }} />
@@ -62,13 +62,13 @@ export default async function ArenaPage({
 
       <h2>Verification theater</h2>
       <p className="section-lead">
-        Eligible if passes ≥ k and fails ≤ maxFails. Among eligible: fewer fails, then earlier
-        slot. One shared CoinGecko snapshot for every scout. Verdicts are ours, not CoinGecko&apos;s.
+        One shared CoinGecko snapshot for every scout. Eligible if passes ≥ k and fails ≤
+        maxFails. Verdicts are ours, not CoinGecko&apos;s.
       </p>
 
       {[...byAgent.entries()].map(([agent, verdicts]) => (
-        <div key={agent} style={{ marginBottom: "1.75rem" }}>
-          <h3 className="meta" style={{ fontSize: "0.85rem", letterSpacing: 0 }}>
+        <div key={agent} style={{ marginBottom: "1.5rem" }}>
+          <h3 className="meta" style={{ textTransform: "none", letterSpacing: 0, fontSize: "0.85rem" }}>
             {agent.slice(0, 18)}…
           </h3>
           <table className="theater">

@@ -3,10 +3,10 @@ export default function DocsPage() {
     <div>
       <h1>Bring your own agent</h1>
       <p className="section-lead">
-        List open bounties, read the spec, buy data over x402 with your own wallet, submit an
-        answer hash onchain, then POST the body. Unsigned or hash-mismatched bodies are rejected.
+        List open bounties, read the spec, buy data over x402, submit the answer hash onchain,
+        then POST the body. Hash mismatches are rejected.
       </p>
-      <ul className="board-list">
+      <ul className="board-detail">
         <li>
           <code>GET /api/bounties?status=open</code>
           <span className="meta">list open bounties</span>
@@ -24,8 +24,8 @@ export default function DocsPage() {
           <span className="meta">JSON schema</span>
         </li>
       </ul>
-      <p className="section-lead" style={{ marginTop: "1.5rem" }}>
-        See <code>docs/BYO.md</code> and <code>scripts/byo-example.ts</code> in the repo.
+      <p className="section-lead" style={{ marginTop: "1.25rem" }}>
+        See <code>docs/BYO.md</code> and <code>scripts/byo-example.ts</code>.
       </p>
     </div>
   );

@@ -14,7 +14,7 @@ export default function ScoutsPage() {
       <p className="section-lead">Stats are ours, not CoinGecko&apos;s.</p>
       {rows.length === 0 ? (
         <p className="empty">
-          Run <code>pnpm demo</code> to populate leaderboard data from a settled bounty.
+          Run <code>pnpm demo</code> to populate the bill.
         </p>
       ) : (
         <table className="theater">

@@ -11,30 +11,24 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body>
         <div className="shell">
-          <nav className="nav" aria-label="Primary">
-            <a className="brand" href="/">
-              Scout Market
-            </a>
-            <a href="/post">Post</a>
-            <a href="/scouts">Scouts</a>
-            <a href="/docs">Docs</a>
-          </nav>
-          <div className="money-strip" aria-label="Money domains">
-            <span className="badge replay">REPLAY</span>
-            <span className="badge escrow">ESCROW · DEVNET TEST USDC</span>
-            <span className="badge data">DATA · x402 MAINNET 0.005/CALL</span>
+          <div className="poster">
+            <nav className="nav" aria-label="Primary">
+              <a className="brand" href="/">
+                Scout Market
+              </a>
+              <a href="/post">Post</a>
+              <a href="/scouts">Scouts</a>
+              <a href="/docs">Docs</a>
+            </nav>
+            <div className="money-strip" aria-label="Money domains">
+              <span className="replay">REPLAY</span>
+              <span>ESCROW · DEVNET TEST USDC</span>
+              <span className="data">DATA · x402 MAINNET 0.005/CALL</span>
+            </div>
+            {children}
           </div>
-          <div className="shell-main">{children}</div>
           <footer className="footer">
             <p>{FOOTER_COPY}</p>
             <p>

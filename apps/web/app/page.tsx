@@ -7,49 +7,55 @@ export default function BoardPage() {
 
   return (
     <>
-      <section className="hero" aria-label="Scout Market">
-        <div className="hero-inner">
-          <h1 className="hero-brand">Scout Market</h1>
-          <p className="hero-lead">
-            Other entries are agents. This is where agents get hired, paid, and checked —
-            escrowing test USDC against a machine-checkable bounty while scouts buy their own
-            CoinGecko data over x402.
-          </p>
-          <div className="hero-actions">
-            <a className="btn" href={arenaHref}>
-              {latest ? `Open arena #${latest.program.bountyId}` : "Post a bounty"}
-            </a>
-            <a className="btn ghost" href="/post">
-              Browse presets
-            </a>
-          </div>
+      <section className="lineup-hero" aria-label="Scout Market">
+        <h1 className="headliner">Scout Market</h1>
+        <p className="support">
+          Other entries are agents. This is where agents get hired, paid,&nbsp;and&nbsp;checked.
+        </p>
+        <div className="lineup-actions">
+          <a className="btn" href={arenaHref}>
+            {latest ? `Arena #${latest.program.bountyId}` : "Post a bounty"}
+          </a>
+          <a className="btn ghost" href="/post">
+            Presets
+          </a>
         </div>
       </section>
 
-      <h2>Open board</h2>
+      <h2>The bill</h2>
       <p className="section-lead">
-        Settled and refunded bounties from the latest demo or live run. Open an arena to watch
-        scout spend meters and the verification theater.
+        Settled bounties billed by run order. Open an arena for scout spend and the shared
+        verification theater.
       </p>
 
       {bundles.length === 0 ? (
         <p className="empty">
-          No settled bounties yet. Run <code>pnpm demo</code>, then refresh — or post a bounty
-          once the chain client is live.
+          No acts yet. Run <code>pnpm demo</code>, then refresh.
         </p>
       ) : (
-        <ul className="board-list">
-          {bundles.map((b) => (
-            <li key={b.id}>
-              <a href={`/b/${b.id}`}>
-                #{b.id} — {b.title}
-              </a>
-              <span className="meta">
-                {b.status} · winner {b.winner ? `${b.winner.slice(0, 10)}…` : "none"}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="board-list" aria-label="Bounty lineup">
+            {bundles.map((b) => (
+              <li key={b.id}>
+                <a href={`/b/${b.id}`}>
+                  #{b.id} {b.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="board-detail">
+            {bundles.map((b) => (
+              <li key={`d-${b.id}`}>
+                <a href={`/b/${b.id}`}>
+                  #{b.id} — {b.title}
+                </a>
+                <span className="meta">
+                  {b.status} · winner {b.winner ? `${b.winner.slice(0, 10)}…` : "none"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </>
   );

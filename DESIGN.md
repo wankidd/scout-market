@@ -1,38 +1,40 @@
 # Scout Market design
 
 ## World
-**Daylight verification pit** — an open market board under cool outdoor light, not a neon dashboard. The hero is the brand and the competitive pit (board → arena → predicate grid). Atmosphere comes from a sage mist field, a faint race-board hatch, and decisive type — not cards, pills, or glow.
+**Festival lineup sheet** — one saturated poster-yellow ground, single black ink, hierarchy carried only by type size. Brand is the headliner; bounties are the bill; verification is a shared measurement grid on paper stock. Replaces the prior sage “daylight pit.”
 
 ## Mode
-- `/` Persuade (short) → Operate (board list)
-- `/b/[id]` Operate (arena + verification theater)
+- `/` Persuade (lineup hero) → Operate (bill)
+- `/b/[id]` Operate (arena + theater)
 - `/post`, `/scouts`, `/docs` Operate / Read
 
 ## Type
-- Display: **Syne** (700–800), tight tracking
-- UI: **IBM Plex Sans** (400–600)
-- Data: **IBM Plex Mono** (tabular figures for hashes, meters, cells)
+- Display: **Archivo Black** (self-hosted)
+- UI: **Barlow Condensed** 400–700 (self-hosted)
+- Data: **Source Code Pro** (self-hosted)
 
 ## Color
-- Ground: `#E8EEE6` → `#F4F7F2` soft vertical wash
-- Ink: `#142018`
-- Muted: `#4F6356` (tinted green-gray, never pure gray on green)
-- Signal / pass: `#0C7A4A`
-- Escrow / warn: `#9A5B00`
-- Fail: `#A33A3A`
-- Replay: `#2558A0`
-- Line: `#C5D0C4`
+- Ground: `#FFE566` (poster yellow) + fine ink grain
+- Ink: `#121212`
+- Paper (theater): `#FFF8C9`
+- Pass: `#006B3F`
+- Fail: `#9B1D20`
+- Replay: `#0057B8`
 
 ## Motifs
-- Full-bleed hatch / board grid behind hero
-- Thin rule separators (not card chrome)
-- Spend meters as flat bars
-- Predicate theater as a dense monospace grid with pass/fail ink
+- Full-bleed yellow field; no hero cards
+- Thick black rules as section dividers
+- Justified uppercase “acts” block for the bounty bill
+- Money domains as underlined mono strikes
+- Inverted black CTAs that hollow on hover
 
 ## Motion
-1. Hero brand rise + soft opacity
-2. Board rows stagger in
-3. Meter fill ease-out
+1. Billing size-step entrance (hero + actions)
+2. Meter fill on scout panels
+3. Reduced-motion: all off
+
+## Seed
+`seed:ea14e0e85a6519c2` (festival lineup challenger win over grounded #7)
 
 ## Refuse
-Purple gradients, cream+terracotta clusters, glass cards in hero, rounded-full pills, emoji icons, Inter/Roboto/system stacks.
+Sage mist / Syne / IBM Plex stack from the prior world; purple neon; cream+terracotta; Inter/Roboto; glass cards; rounded-full pills.
